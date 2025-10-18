@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Müşteri Pusula – Nihai Sürüm (2K Eğitim Danışmanlık | Koray Karataş)</title>
+<meta name="description" content="Katılımcı doldururken öğrenir: açıklamalı, etkileşimli finansal profil pusulası.">
+<meta name="theme-color" content="#004481">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>'>
+<style>
+  :root{
+    --brand:#004481;
+    --bg:#ffffff;
+    --ink:#0f172a;
+    --muted:#6b7280;
+    --border:#cfe8ff;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(0,0,0,.08);
+    --accent:#0ea5e9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  header{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+  .brand{font-weight:700;color:var(--brand);font-size:14px;letter-spacing:.4px;text-transform:uppercase;text-align:center}
+  h1{font-size:22px;margin:0;color:var(--brand);text-align:center}
+  .subtitle{color:var(--muted);font-size:13px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:720px){ .grid{grid-template-columns:1fr} }
+  .card{border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:#fff;box-shadow:var(--shadow); position:relative}
+  .card h2{font-size:16px;margin:0 0 8px;color:var(--brand);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+  .bubble{display:inline-block;background:#eef6ff;color:#0b3b69;border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:12px}
+  .row{display:flex;gap:8px}
+  .row>*{flex:1}
+  label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}
+  input[type="text"],input[type="number"],select,textarea{width:100%;padding:9px 10px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;font-size:14px}
+  textarea{min-height:76px;resize:vertical}
+  .center{display:flex;flex-direction:column;gap:8px;border:2px dashed var(--border);border-radius:var(--radius);padding:12px;background:#fbfdff;box-shadow:var(--shadow)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  button,.btn{appearance:none;border:none;background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+  .btn-outline{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+  .muted{color:var(--muted);font-size:12px;text-align:center;margin-top:6px}
+  footer{margin:18px 0 8px;text-align:center;color:var(--muted);font-size:12px}
+  .info{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;cursor:pointer}
+  .popover{position:relative;display:inline-block}
+  .popover .panel{position:absolute;z-index:20;min-width:260px;max-width:360px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:var(--shadow);padding:10px;font-size:13px;color:#0f172a;top:26px;left:0;display:none}
+  .popover.open .panel{display:block}
+  .wm{position:fixed;inset:auto 12px 10px auto;z-index:0;opacity:.08;font-size:64px;user-select:none;pointer-events:none;color:var(--brand)}
+  /* Learn-as-you-go tips */
+  .tip{font-size:12px;color:#0b3b69;background:#eef6ff;border:1px solid var(--border);padding:6px 8px;border-radius:10px;margin-top:8px}
+  .checklist{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .pill{font-size:11px;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;color:#374151;background:#fff}
+  /* Print styles */
+  @media print{
+    #gate, .actions, .subtitle{display:none !important}
+    .wrap{max-width:100%;padding:0}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .card{break-inside:avoid}
+  }
+  /* Password gate */
+  #gate{position:fixed;inset:0;background:rgba(255,255,255,.96);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:9999}
+  #gate .box{width:min(440px,92vw);background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  #gate h3{margin:0 0 8px;color:var(--brand)}
+  #gate p{margin:0 0 10px;color:#334155}
+  .err{color:#b91c1c;font-size:13px;min-height:16px}
+</style>
+</head>
+<body>
+<div class="wm">2K Eğitim Danışmanlık</div>
+
+<!-- Password gate -->
+<div id="gate" aria-modal="true" role="dialog">
+  <div class="box">
+    <h3>🧭 Müşteri Pusula — Erişim</h3>
+    <p>Bu içerik 2K Eğitim Danışmanlık | Koray Karataş tarafından korunmaktadır. Lütfen 4 haneli şifreyi girin.</p>
+    <label for="pw">Şifre</label>
+    <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px">
+    <div class="err" id="pwErr"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn-outline" id="pwCancel">Kapat</button>
+      <button id="pwOk">Giriş</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" aria-live="polite">
+  <header>
+    <div class="brand">2K Eğitim Danışmanlık | Koray Karataş</div>
+    <h1>Müşteri Pusula • Nihai Sürüm</h1>
+    <div class="subtitle">“Bu bir test değil; pusula. Doğru cevap yok — doldururken öğren.”</div>
+  </header>
+
+  <div class="grid" role="region" aria-label="Pusula alanları">
+    <!-- 1) MÜŞTERİ PROFİLİ (DEMOGRAFİK + PSİKOGRAFİK) -->
+    <section class="card" id="profil" aria-labelledby="profil-h">
+      <h2 id="profil-h">Kuzey — Müşteri Profili
+        <span class="bubble">Demografik + Psikografik</span>
+        <span class="popover" data-pop="profil">
+          <span class="info" aria-label="Açıklama">i</span>
+          <span class="panel"><strong>Müşteri Profili</strong> iki katmanlıdır:<br>
+          • <em>Demografik</em>: yaş, cinsiyet, meslek, gelir düzeyi.<br>
+          • <em>Psikografik</em>: risk toleransı (muhafazakâr/dengeli/risksever), kültürel eğilim (altın/teknoloji vb.).<br><br>
+          <u>Metafor</u>: Araba — muhafazakârın freni büyük (güvenli ama yavaş), riskseverin gazı büyük (hızlı ama çarpışma riski).
+          </span>
+        </span>
+      </h2>
+
+      <div class="row">
+        <div>
+          <label for="yas">Yaş</label>
+          <input type="number" id="yas" min="18" max="100" placeholder="Örn. 42">
+        </div>
+        <div>
+          <label for="cinsiyet">Cinsiyet</label>
+          <select id="cinsiyet">
+            <option value="" selected disabled>Seçin…</option>
+            <option>Kadın</option>
+            <option>Erkek</option>
+            <option>Belirtmek istemiyor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="meslek">Meslek</label>
+          <input type="text" id="meslek" placeholder="Örn. İşletme sahibi">
+        </div>
+        <div>
+          <label for="gelir">Gelir Seviyesi</label>
+          <select id="gelir">
+            <option value="" selected disabled>Seçin…</option>
+            <option>Düşük</option>
+            <option>Orta</option>
+            <option>Yüksek</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="risk">Risk Toleransı</label>
+          <select id="risk">
+            <option value="" selected disabled>Seçin…</option>
+            <option>Muhafazakâr</option>
+            <option>Dengeli</option>
+            <option>Risksever</option>
+          </select>
+        </div>
+        <div>
+          <label for="kulturel">Kültürel Eğilim</label>
+          <select id="kulturel">
+            <option value="" selected disabled>Seçin…</option>
+            <option>Altın</option>
+            <option>Gayrimenkul</option>
+            <option>Teknoloji/Borsa</option>
+            <option>Kripto</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tip">İpucu: “Risk” kelimesine verdiği ilk tepki, ürün dilinden daha çok şey söyler.</div>
+      <label for="itiraz_profil">İtiraz (Kuzey)</label>
+      <input type="text" id="itiraz_profil" placeholder="Örn. ‘Faiz yüksek, girmeyelim’">
+    </section>
+
+    <!-- 2) EKOSİSTEM -->
+    <section class="card" id="ekosistem" aria-labelledby="ekosistem-h">
+      <h2 id="ekosistem-h">Doğu — Ekosistem
+        <span class="bubble">Kiminle karar veriyor?</span>
+        <span class="popover" data-pop="ekosistem">
+          <span class="info">i</span>
+          <span class="panel"><strong>Ekosistem</strong>: Karar kimlerle paylaşılıyor?<br>
+          Aile, arkadaş, iş ortağı, meslek çevresi, sosyal medya etkisi. <br><br>
+          <u>İpucu</u>: Çiftçi → emtia/tarım hissesi; aile şirketi → likidite & güven.
+          </span>
+        </span>
+      </h2>
+
+      <label for="meslekSecim">Meslek Tipi</label>
+      <select id="meslekSecim">
+        <option value="" selected disabled>Seçin…</option>
+        <option>Çiftçi</option>
+        <option>Tüccar</option>
+        <option>Yatırımcı</option>
+        <option>Aile Şirketi</option>
+        <option>Profesyonel</option>
+      </select>
+
+      <label for="etki">Kimin etkisi altında?</label>
+      <input type="text" id="etki" placeholder="Eş, ortak, pazar, tedarikçi...">
+
+      <div class="checklist">
+        <span class="pill">Güç dengesi?</span>
+        <span class="pill">Kararı kim veto eder?</span>
+        <span class="pill">Güven ve prestij kaynağı?</span>
+      </div>
+
+      <label for="itiraz_ekosistem">İtiraz (Doğu)</label>
+      <input type="text" id="itiraz_ekosistem" placeholder="Örn. ‘Eşim istemez, ortağım karşı’">
+    </section>
+
+    <!-- 3) FİNANSAL KONUM -->
+    <section class="card" id="konum" aria-labelledby="konum-h">
+      <h2 id="konum-h">Güney — Finansal Konum
+        <span class="bubble">Nerede duruyor?</span>
+        <span class="popover" data-pop="konum">
+          <span class="info">i</span>
+          <span class="panel"><strong>Konum</strong> = finansal pozisyon (fiziksel değil).<br>
+          Nakit – Borç – Portföy oranları resmi verir. %100 olmak zorunda değil.
+          </span>
+        </span>
+      </h2>
+
+      <label for="finans">Genel Durum</label>
+      <select id="finans">
+        <option value="" selected disabled>Seçin…</option>
+        <option>Nakit Ağırlıklı</option>
+        <option>Borç Baskın</option>
+        <option>Portföy Var (Çeşit istiyor)</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="nakitYuzde">Nakit (%)</label>
+          <input type="number" id="nakitYuzde" min="0" max="100" placeholder="0–100">
+        </div>
+        <div>
+          <label for="borcYuzde">Borç (%)</label>
+          <input type="number" id="borcYuzde" min="0" max="100" placeholder="0–100">
+        </div>
+        <div>
+          <label for="portfoyYuzde">Portföy (%)</label>
+          <input type="number" id="portfoyYuzde" min="0" max="100" placeholder="0–100">
+        </div>
+      </div>
+
+      <div class="tip">İpucu: “Nakit yüksek” genelde güven arayışıdır; “borç yüksek” rahatlama ihtiyacı; “portföy yüksek” çeşitlilik/yapılandırma.</div>
+      <label for="itiraz_konum">İtiraz (Güney)</label>
+      <input type="text" id="itiraz_konum" placeholder="Örn. ‘Likidite bozulur, borcu çeviremem’">
+    </section>
+
+    <!-- 4) HEDEFLER -->
+    <section class="card" id="hedefler" aria-labelledby="hedefler-h">
+      <h2 id="hedefler-h">Batı — Hedefler
+        <span class="bubble">Ne istiyor?</span>
+        <span class="popover" data-pop="hedefler">
+          <span class="info">i</span>
+          <span class="panel"><strong>Hedef</strong>: Korumak mı, büyütmek mi, kaybı telafi mi?<br>
+          Alt hedefler: emeklilik, ev alma, pasif gelir, çocuk eğitimi...
+          </span>
+        </span>
+      </h2>
+
+      <label for="hedef">Ana Hedef</label>
+      <select id="hedef">
+        <option value="" selected disabled>Seçin…</option>
+        <option>Koruma</option>
+        <option>Büyütme</option>
+        <option>Kayıp Telafi</option>
+      </select>
+
+      <label for="hedefYazi">Hedef Yazısı</label>
+      <textarea id="hedefYazi" placeholder="Kısa not…"></textarea>
+
+      <div class="tip">İpucu: “Koruma” → sigorta/garanti dili; “Büyüme” → fırsat/yol haritası; “Telafi” → davranışsal risk uyarısı.</div>
+      <label for="itiraz_hedef">İtiraz (Batı)</label>
+      <input type="text" id="itiraz_hedef" placeholder="Örn. ‘Geç kaldım, nasıl yetişir?’">
+    </section>
+  </div>
+
+  <!-- 5) MERKEZ: NASIL -->
+  <section class="center" id="nasil_blk" aria-labelledby="nasil-h" style="margin-top:14px">
+    <h2 id="nasil-h" style="margin:0;color:var(--brand);text-transform:uppercase;letter-spacing:.5px">Merkez — Uygulama Yöntemi (Nasıl)</h2>
+    <div class="popover" data-pop="nasil">
+      <span class="info">i</span>
+      <span class="panel"><strong>Nasıl</strong>: Bizimle ne kadar aktif? Pasif (biz yönetelim) / Eğitimli (beraber) / Aktif (kendi karar verir).<br><br>
+      <u>Profesyonel not</u>: Komisyon şeffaflığı + mini eğitim + ilk 30 gün birebir takip = kalıcı güven.
+      </span>
+    </div>
+    <textarea id="nasil" placeholder="Öneri / yaklaşım / eylem adımı…"></textarea>
+    <div class="checklist">
+      <span class="pill">Şeffaf komisyon</span>
+      <span class="pill">Mini eğitim</span>
+      <span class="pill">30 gün takip</span>
+      <span class="pill">Küçük deneme</span>
+    </div>
+    <label for="itiraz_merkez">İtiraz (Merkez)</label>
+    <input type="text" id="itiraz_merkez" placeholder="Örn. ‘Zamanım yok, uğraşamam’">
+  </section>
+
+  <div class="actions" role="group" aria-label="İşlemler">
+    <button id="btnPdf" aria-label="PDF indir">PDF İndir</button>
+    <button class="btn" id="btnCsv" aria-label="CSV indir">CSV İndir</button>
+    <button class="btn-outline" id="btnTemizle" aria-label="Formu temizle">Formu Temizle</button>
+  </div>
+
+  <div class="muted">Veri tarayıcıda tutulur; sunucuya gönderilmez. © 2K Eğitim Danışmanlık | Koray Karataş</div>
+
+  <footer>
+    Bu içerik 5846 sayılı FSEK kapsamındadır. <strong>İzinsiz kopyalanamaz, çoğaltılamaz, dağıtılamaz.</strong><br>
+    © 2K Eğitim Danışmanlık | Koray Karataş — Tüm hakları saklıdır.
+  </footer>
+</div>
+
+<script>
+  // Password gate (code: 2468)
+  (function(){
+    const ok = document.getElementById('pwOk');
+    const cancel = document.getElementById('pwCancel');
+    const input = document.getElementById('pw');
+    const err = document.getElementById('pwErr');
+    const gate = document.getElementById('gate');
+    function check(){
+      if(input.value === '2468'){
+        gate.style.display='none';
+      } else {
+        err.textContent = 'Şifre hatalı. Tekrar deneyin.';
+        input.focus();
+        input.select();
+      }
+    }
+    ok.addEventListener('click', check);
+    input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') check(); });
+    cancel.addEventListener('click', ()=>{ location.href='https://google.com'; });
+  })();
+
+  // Simple popovers
+  document.querySelectorAll('.popover .info').forEach(btn => {
+    btn.addEventListener('click', (e)=>{
+      const wrap = e.target.closest('.popover');
+      wrap.classList.toggle('open');
+      // close others
+      document.querySelectorAll('.popover').forEach(p=>{ if(p!==wrap){ p.classList.remove('open'); }});
+    });
+  });
+  document.addEventListener('click', (e)=>{
+    if(!e.target.closest('.popover')){
+      document.querySelectorAll('.popover').forEach(p=>p.classList.remove('open'));
+    }
+  });
+
+  // Collect data
+  function getData(){
+    return {
+      yas: document.getElementById('yas').value,
+      cinsiyet: document.getElementById('cinsiyet').value,
+      meslek: document.getElementById('meslek').value,
+      gelir: document.getElementById('gelir').value,
+      risk: document.getElementById('risk').value,
+      kulturel: document.getElementById('kulturel').value,
+      meslekSecim: document.getElementById('meslekSecim').value,
+      etki: document.getElementById('etki').value,
+      finans: document.getElementById('finans').value,
+      nakitYuzde: document.getElementById('nakitYuzde').value,
+      borcYuzde: document.getElementById('borcYuzde').value,
+      portfoyYuzde: document.getElementById('portfoyYuzde').value,
+      hedef: document.getElementById('hedef').value,
+      hedefYazi: document.getElementById('hedefYazi').value,
+      nasil: document.getElementById('nasil').value,
+      itiraz_profil: document.getElementById('itiraz_profil').value,
+      itiraz_ekosistem: document.getElementById('itiraz_ekosistem').value,
+      itiraz_konum: document.getElementById('itiraz_konum').value,
+      itiraz_hedef: document.getElementById('itiraz_hedef').value,
+      itiraz_merkez: document.getElementById('itiraz_merkez').value
+    };
+  }
+
+  // PDF
+  document.getElementById('btnPdf').addEventListener('click', ()=> window.print());
+
+  // CSV
+  document.getElementById('btnCsv').addEventListener('click', ()=>{
+    const d = getData();
+    const headers = ['Yas','Cinsiyet','Meslek','Gelir','Risk','KulturelEgilim',
+                     'MeslekTipi','Etki','Finans','Nakit_%','Borc_%','Portfoy_%',
+                     'Hedef','HedefYazi','Nasil',
+                     'Itiraz_Kuzey','Itiraz_Dogu','Itiraz_Guney','Itiraz_Bati','Itiraz_Merkez'];
+    const row = [d.yas,d.cinsiyet,d.meslek,d.gelir,d.risk,d.kulturel,
+                 d.meslekSecim,d.etki,d.finans,d.nakitYuzde,d.borcYuzde,d.portfoyYuzde,
+                 d.hedef,(d.hedefYazi||'').replace(/\n/g,' '),(d.nasil||'').replace(/\n/g,' '),
+                 d.itiraz_profil,d.itiraz_ekosistem,d.itiraz_konum,d.itiraz_hedef,d.itiraz_merkez];
+    const csv = headers.join(',') + '\n' + row.map(v => '"' + String(v||'').replace(/"/g,'""') + '"').join(',');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'musteri_pusula.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Clear
+  document.getElementById('btnTemizle').addEventListener('click', ()=>{
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+      if(el.tagName==='SELECT') el.selectedIndex=0; else el.value='';
+    });
+  });
+
+  // Light copy deterrent
+  document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+</body>
+</html>
